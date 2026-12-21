@@ -63,7 +63,7 @@ The force is evaluated at the start of the step, and each particle receives an i
 | --- | --- |
 | [`modules.py`](src/modules.py) | `brownian_paths()` returns cumulative displacements and individual increments. `ratchet_force()` evaluates the two slopes of the sawtooth. `brownian_motor()` alternates OFF and ON and returns the particle trajectories, including the initial positions. |
 | [`brownian_motion.ipynb`](src/brownian_motion.ipynb) | Simulates free diffusion, compares mean-squared displacement with $2Dt$, and plots displacement histograms for the first step and the final time. |
-| [`flashing_ratchet(1).ipynb`](src/flashing_ratchet.ipynb) | Plots trajectories and estimates mean velocity and its Monte Carlo standard error. It includes a loaded run, an always-ON control, and an exploratory load example based on the thesis's stopping-force estimate. |
+| [`flashing_ratchet.ipynb`](src/flashing_ratchet.ipynb) | Plots trajectories and estimates mean velocity and its Monte Carlo standard error. It includes a loaded run, an always-ON control, and an exploratory load example based on the thesis's stopping-force estimate. |
 
 Keep `modules.py` beside the notebooks. From that folder, create a Python environment and install the dependencies:
 
@@ -87,7 +87,7 @@ The main loaded run uses simulation units. A physical conversion to SI would req
 | `kBT`, `zeta` | `0.5`, `1` | Thermal energy and viscous friction set $D=0.5$. With temperature fixed, changing friction changes both the deterministic mobility and the diffusion coefficient. |
 | `DU` | `80` | A deliberately deep-well baseline, with $\Delta U/k_BT=160$ before the load tilts the potential. The ratio controls how strongly thermal motion is confined during ON. |
 | `F_ext` | `0.5` | A leftward load that shifts the OFF Gaussian by $-0.5$ per phase. Restoring drift still points into each well on both legs during ON. |
-| `t_off` | `1` | Gives a diffusion standard deviation of $\sqrt{2Dt_{\rm off}}=1$. This is enough to give appreciable probability beyond the nearby peak at 0.1, even against the load. The distant peak at $-9.9$ is rarely reached. |
+| `t_off` | `1` | Gives a diffusion standard deviation of $\sqrt{2Dt_{\rm off}}=1$. This is enough to give appreciable probability beyond the nearby peak at 0.5, even against the load. The distant peak at $-9.5$ is rarely reached. |
 | `t_on` | `1.5` | Slightly exceeds the deterministic traversal time of the long leg for the chosen barrier and load. |
 | `dt`, `M`, `C` | `0.0001`, `1000`, `5` | Integration time step, particle count, and number of cycles. These control resolution, sampling precision, and observation time. |
 
