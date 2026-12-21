@@ -19,13 +19,7 @@ The asymmetry favors forward capture, even with a relatively small external load
 ## Numerical method
 In the designed scenario, the particle obeys the inertial Langevin equation
 
-$$
-m\ddot X(t)
-= -\zeta\dot X(t)
-+ s(t)F_{\rm ratchet}(X(t))
-- F_{\rm ext}
-+ \delta F(t).
-$$
+$$m\ddot X(t) = -\zeta\dot X(t) + s(t)F_{\rm ratchet}(X(t)) - F_{\rm ext} + \delta F(t)$$
 
 Here $m$ is the particle mass, $\zeta$ is the viscous drag coefficient, and $\delta F(t)$ is the zero-mean thermal force. The switch $s(t)$ is 1 during ON and 0 during OFF. In the code, positive $F_{\rm ext}$ denotes a leftward load. The inertial term $m\ddot X(t)$ gives the velocity a relaxation time $\tau_m=m/\zeta$.
 
