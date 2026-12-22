@@ -61,7 +61,7 @@ The force is evaluated at the start of the step, and each particle receives an i
 
 | File | What it does |
 | --- | --- |
-| [`modules.py`](src/modules.py) | `brownian_paths()` returns cumulative displacements and individual increments. `ratchet_force()` evaluates the two slopes of the sawtooth. `brownian_motor()` alternates OFF and ON and returns the particle trajectories, including the initial positions. |
+| [`modules.py`](src/modules.py) | `brownian_paths()` returns cumulative displacements and individual increments. `ratchet_force()` evaluates the two slopes of the sawtooth. `brownian_motor()` alternates OFF and ON and returns the particle trajectories, including the initial positions. `p_j_well` calculates the probability for a particle to be contained in a well j, using normal CDF function. |
 | [`brownian_motion.ipynb`](src/brownian_motion.ipynb) | Simulates free diffusion, compares mean-squared displacement with $2Dt$, and plots displacement histograms for the first step and the final time. |
 | [`flashing_ratchet.ipynb`](src/flashing_ratchet.ipynb) | Plots trajectories and estimates mean velocity and its Monte Carlo standard error. It includes a loaded run, an always-ON control, and an exploratory load example based on the thesis's stopping-force estimate. |
 
