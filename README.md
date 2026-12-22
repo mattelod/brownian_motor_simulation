@@ -12,7 +12,7 @@ The ratchet is a sawtooth potential of period $L$ and barrier height $\Delta U$.
 
 ![Flashing ratchet schematic. The ON potential is a tilted sawtooth, the OFF potential is a tilted line, and the Gaussian tail beyond the closer peak is shaded.](flashing-ratchet-potential.png)
 
-*Schematic, not to scale. The colored tail marks particles that end the OFF phase beyond the closer peak at $\alpha L$ and are counted as forward captures in the closer-peak approximation. Positive $F_{\rm ext}$ denotes a leftward load. In this representation all particles start at x = 0 and diffuse from there. Notice that the distribution isn't centered on x = 0 because of the deterministic drift caused by F_ext.*
+*Schematic, not to scale. The colored tail marks particles that end the OFF phase beyond the closer peak at* $\alpha L$ *and are counted as forward captures in the closer-peak approximation. Positive* $F_{\rm ext}$ *denotes a leftward load. In this model all particles start at x = 0 and diffuse from there. Notice that the distribution isn't centered on x = 0 because of the deterministic drift caused by* $F_{\rm ext}$.
 
 The asymmetry favors forward capture, even with a relatively small external load pointing left. Switching the potential supplies the energy for directed motion. With a static potential and zero load, the expected long-time current is zero. The implementation switches the potential instantaneously at phase boundaries. The thesis discusses a separate ramp time $t_{\rm pow}$ on printed p. 7.
 
