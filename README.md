@@ -19,7 +19,7 @@ The asymmetry favors forward capture, even with a relatively small external load
 ## Numerical method
 In the designed scenario, the particle obeys the inertial Langevin equation
 
-$$m\ddot X(t) = -\zeta\dot X(t) + s(t)F_{\rm ratchet}(X(t)) - F_{\rm ext} + \delta F(t)$$
+$$m\ddot X(t) = -\zeta\dot X(t) + s(t)F_{\rm ratchet}(X(t)) - F_{\rm ext} + \delta F(t).$$
 
 Here $m$ is the particle mass, $\zeta$ is the viscous drag coefficient, and $\delta F(t)$ is the zero-mean thermal force. The switch $s(t)$ is 1 during ON and 0 during OFF. In the code, positive $F_{\rm ext}$ denotes a leftward load. The inertial term $m\ddot X(t)$ gives the velocity a relaxation time $\tau_m=m/\zeta$.
 
@@ -28,30 +28,30 @@ The simulation uses the overdamped limit, where the velocity relaxation time $m/
 We model the thermal force $\delta F(t)$ as zero-mean Gaussian white noise. At constant temperature $T$ and drag coefficient $\zeta$, the fluctuation–dissipation relation gives
 
 $$
-\langle \delta F(t)\,\delta F(t')\rangle
-= 2\zeta k_BT\,\delta_{\rm D}(t-t'),
+\langle \delta F(t)\thinspace \delta F(t')\rangle
+= 2\zeta k_BT\thinspace \delta_{\rm D}(t-t'),
 $$
 
-where $\delta_{\rm D}$ is the Dirac delta. Integrating the force over a time interval of length $\Delta t$ gives a Gaussian impulse with mean zero and variance $2\zeta k_BT\,\Delta t$. Impulses over disjoint intervals are independent. These are the increment statistics of a scaled Wiener process, so we write
+where $\delta_{\rm D}$ is the Dirac delta. Integrating the force over a time interval of length $\Delta t$ gives a Gaussian impulse with mean zero and variance $2\zeta k_BT\thinspace \Delta t$. Impulses over disjoint intervals are independent. These are the increment statistics of a scaled Wiener process, so we write
 
 $$
-\delta F(t)\,dt = \sqrt{2\zeta k_BT}\,dW_t.
+\delta F(t)\thinspace dt = \sqrt{2\zeta k_BT}\thinspace dW_t.
 $$
 
 Here $dW_t$ denotes the Wiener increment, with $W_{t+\Delta t}-W_t \sim \mathcal N(0,\Delta t)$. Dividing the thermal impulse by $\zeta$ converts it to a displacement in the overdamped equation. With $D=k_BT/\zeta$, the resulting stochastic differential equation is
 
 $$
-dX_t = \frac{s(t)F_{\rm ratchet}(X_t)-F_{\rm ext}}{\zeta}\,dt
-       + \sqrt{2D}\,dW_t.
+dX_t = \frac{s(t)F_{\rm ratchet}(X_t)-F_{\rm ext}}{\zeta}\thinspace dt
+       + \sqrt{2D}\thinspace dW_t.
 $$
 
-Over one numerical step, the stochastic displacement therefore has standard deviation $\sqrt{2D\,\Delta t}$, which is the scale used for the Gaussian draws in the simulation.
+Over one numerical step, the stochastic displacement therefore has standard deviation $\sqrt{2D\thinspace \Delta t}$, which is the scale used for the Gaussian draws in the simulation.
 
 During ON, the code advances the position using **Euler–Maruyama**:
 
 $$
 X_{n+1}=X_n+\frac{F_{\rm ratchet}(X_n)-F_{\rm ext}}{\zeta}\Delta t
-+\sqrt{2D\Delta t}\,Z_n,
++\sqrt{2D\Delta t}\thinspace Z_n,
 \qquad Z_n\sim\mathcal N(0,1).
 $$
 
@@ -108,7 +108,7 @@ Using `dt` $= 0.0001$ means that one Euler–Maruyama drift step can cover about
 In the ideal-capture model, each particle starts the OFF phase at a well minimum and settles into a well during ON. If it settles in well $j$ relative to its starting well, its net displacement is $jL$. The expected displacement per cycle and the corresponding mean velocity are
 
 $$
-\mathbb{E}[\Delta X] = \sum_{j=-\infty}^{\infty} jL\,p_j,
+\mathbb{E}[\Delta X] = \sum_{j=-\infty}^{\infty} jL\thinspace p_j,
 \qquad
 v_{\rm ideal} = \frac{\mathbb{E}[\Delta X]}{t_{\rm on}+t_{\rm off}},
 $$
@@ -117,11 +117,7 @@ where $p_j$ is the probability that the OFF-phase displacement $Y$ lies between 
 
 For the loaded baseline, about 84.1% of particles end the OFF phase in the starting well's capture interval, and about 15.9% end in the first forward well's interval. The notebook shows that the probability of reaching **any forward well**, $P(Y>\alpha L)$, is approximately equal to the probability of reaching the **first forward well**, $p_1=P(\alpha L<Y<\alpha L+L)$. Backward and multiwell jumps are negligible for these parameters, so the weighted sum reduces to the closer-peak approximation
 
-$$
-v_{\rm ideal}\approx
-\frac{L\,P(Y>\alpha L)}{t_{\rm on}+t_{\rm off}}
-\approx 0.635.
-$$ 
+$$v_{\rm ideal}\approx\frac{L\thinspace P(Y>\alpha L)}{t_{\rm on}+t_{\rm off}}\approx 0.635.$$ 
 
 The simulated velocity is each particle's net displacement divided by the full elapsed time and then averaged across particles. The reported Monte Carlo standard error is the sample standard deviation of those velocities divided by $\sqrt{M}$. It measures sampling variation. Finite ON settling, thermal noise during ON, and time discretization can also affect the comparison.
 
